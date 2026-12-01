@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="StudyLock" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>StudyLock — AT23N02</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #151b2b;
+      --card-2: #1e263b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --green: #22c55e;
+      --orange: #f97316;
+      --red: #ef4444;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(11, 15, 25, 0.82);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    header .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .icon-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    main { padding: 16px; max-width: 600px; margin: 0 auto; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .exam-banner {
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(220, 38, 38, 0.35);
+    }
+    .exam-banner .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.22);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .exam-banner .item {
+      background: rgba(0,0,0,0.22);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .card-row {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .time-col {
+      min-width: 54px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .time-col .start { font-weight: 700; font-size: 14px; }
+    .time-col .end { font-size: 12px; color: var(--muted); }
+    .bar { width: 4px; border-radius: 4px; background: var(--accent); }
+    .bar.ongoing { background: var(--green); }
+    .bar.finished { background: #475569; }
+    .info-col { flex: 1; }
+    .title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .subject { font-weight: 700; font-size: 15px; }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .pill.ongoing { background: rgba(34,197,94,0.18); color: var(--green); }
+    .pill.upcoming { background: rgba(99,102,241,0.18); color: #a5b4fc; }
+    .pill.finished { background: rgba(148,163,184,0.15); color: var(--muted); }
+    .pill.today { background: var(--red); color: #fff; }
+    .pill.soon { background: rgba(249,115,22,0.18); color: var(--orange); }
+    .meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(99,102,241,0.22), rgba(124,58,237,0.18));
+      border: 1px solid rgba(99,102,241,0.4);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .cta-btn {
+      width: 100%;
+      margin-top: 10px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .weekday-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .weekday-bar::-webkit-scrollbar { display: none; }
+    .day-chip {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .day-chip.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+    .dl-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .dl-form input, .dl-form select {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    .dl-item { display: flex; gap: 12px; align-items: flex-start; }
+    .dl-check {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: transparent;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+    .dl-check.done { background: var(--green); border-color: var(--green); }
+    .done-text { text-decoration: line-through; color: var(--muted); }
+
+    nav.tabbar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+    nav.tabbar button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav.tabbar button.active { color: #818cf8; }
+    nav.tabbar button span.ico { font-size: 20px; }
+    .empty { text-align: center; color: var(--muted); padding: 36px 16px; font-size: 14px; }
+    h2.sec { font-size: 16px; margin: 16px 0 10px; display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>StudyLock</h1>
+      <div class="sub" id="todayLabel">Đang tải...</div>
+    </div>
+    <button class="icon-btn" onclick="loadData(true)">↻ Đồng bộ</button>
+  </header>
+
+  <main>
+    <!-- TAB 1: HÔM NAY -->
+    <section id="tab-today" class="tab-panel active">
+      <div id="todayExamContainer"></div>
+
+      <div class="cta-box">
+        <div style="font-weight:700;font-size:15px;">🔒 Ghim lên Màn hình khóa iPhone</div>
+        <div class="meta" style="color:#cbd5e1;">
+          Xuất toàn bộ lịch học, lịch thi & nhắc nhở vào <b>Apple Calendar</b> để hiển thị cố định trên Màn hình khóa (Widget Lịch) và báo chuông tự động.
+        </div>
+        <button class="cta-btn" onclick="exportICS()">📅 Thêm lịch vào iPhone (.ics)</button>
+      </div>
+
+      <h2 class="sec"><span>Tiết học hôm nay</span><span id="todayCount" class="meta"></span></h2>
+      <div id="todayClasses"></div>
+    </section>
+
+    <!-- TAB 2: LỊCH HỌC -->
+    <section id="tab-timetable" class="tab-panel">
+      <div class="weekday-bar" id="weekdayBar"></div>
+      <div id="timetableList"></div>
+    </section>
+
+    <!-- TAB 3: LỊCH THI -->
+    <section id="tab-exams" class="tab-panel">
+      <div class="meta" style="margin-bottom:12px;">
+        Các môn thi đã qua ngày sẽ tự động ẩn đi. Ngày có lịch thi sẽ hiện banner đỏ nổi bật.
+      </div>
+      <div id="examsList"></div>
+    </section>
+
+    <!-- TAB 4: DEADLINE -->
+    <section id="tab-deadlines" class="tab-panel">
+      <div class="card dl-form">
+        <div style="font-weight:700;font-size:15px;">+ Thêm Deadline mới</div>
+        <input id="dlTitle" placeholder="Tên bài tập / đồ án..." />
+        <input id="dlCourse" placeholder="Môn học (VD: Giải tích, T1...)" />
+        <input id="dlDate" type="datetime-local" />
+        <select id="dlPriority">
+          <option value="high">Ưu tiên: Gấp</option>
+          <option value="medium" selected>Ưu tiên: Trung bình</option>
+          <option value="low">Ưu tiên: Thấp</option>
+        </select>
+        <button class="cta-btn" style="margin-top:4px;" onclick="addDeadline()">Lưu Deadline</button>
+      </div>
+      <div id="deadlinesList"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="active" onclick="switchTab('today', this)"><span class="ico">📅</span>Hôm nay</button>
+    <button onclick="switchTab('timetable', this)"><span class="ico">📚</span>Lịch học</button>
+    <button onclick="switchTab('exams', this)"><span class="ico">🚨</span>Lịch thi</button>
+    <button onclick="switchTab('deadlines', this)"><span class="ico">⏰</span>Deadline</button>
+  </nav>
+
+  <script>
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+
+    const WEEKDAYS = [
+      { id: 2, label: "Thứ 2" }, { id: 3, label: "Thứ 3" }, { id: 4, label: "Thứ 4" },
+      { id: 5, label: "Thứ 5" }, { id: 6, label: "Thứ 6" }, { id: 7, label: "Thứ 7" },
+      { id: 8, label: "Chủ Nhật" }
+    ];
+
+    let state = { classes: [], exams: [], deadlines: [] };
+    let selectedWeekday = getVnWeekday();
+
+    function getVnWeekday(d = new Date()) {
+      const w = d.getDay(); // 0=Sun, 1=Mon...6=Sat
+      return w === 0 ? 8 : w + 1;
+    }
+
+    function toMinutes(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function getClassStatus(cls) {
+      const now = new Date();
+      const cur = now.getHours() * 60 + now.getMinutes();
+      const s = toMinutes(cls.startTime), e = toMinutes(cls.endTime);
+      if (cur >= s && cur <= e) return { key: "ongoing", label: "Đang học" };
+      if (cur < s) return { key: "upcoming", label: "Sắp tới" };
+      return { key: "finished", label: "Đã qua" };
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    }
+
+    function daysBetween(isoDate) {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const target = new Date(y, m - 1, d);
+      const now = new Date();
+      const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((target - startToday) / 86400000);
+    }
+
+    function formatDateVN(isoDate) {
+      const [y, m, d] = isoDate.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function loadLocalDeadlines() {
+      try { return JSON.parse(localStorage.getItem("studylock_deadlines") || "[]"); }
+      catch { return []; }
+    }
+
+    function saveLocalDeadlines(list) {
+      localStorage.setItem("studylock_deadlines", JSON.stringify(list));
+    }
+
+    async function loadData(force = false) {
+      const url = "./data/schedule.json" + (force ? "?t=" + Date.now() : "");
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        state.classes = data.classes || [];
+        state.exams = data.exams || [];
+        const localDL = loadLocalDeadlines();
+        const remoteDL = data.deadlines || [];
+        const map = new Map();
+        [...remoteDL, ...localDL].forEach((d) => map.set(d.id, d));
+        state.deadlines = Array.from(map.values());
+        renderAll();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function renderAll() {
+      const now = new Date();
+      document.getElementById("todayLabel").textContent =
+        now.toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" }) + " • AT23N02";
+
+      renderToday();
+      renderTimetable();
+      renderExams();
+      renderDeadlines();
+    }
+
+    function renderToday() {
+      const todayStr = todayISO();
+      const examsToday = state.exams.filter((e) => e.date === todayStr);
+      const examBox = document.getElementById("todayExamContainer");
+      if (examsToday.length) {
+        examBox.innerHTML = `
+          <div class="exam-banner">
+            <div class="badge">🚨 LỊCH THI HÔM NAY</div>
+            ${examsToday.map((e) => `
+              <div class="item">
+                <div style="font-weight:800;font-size:16px;">${e.subject}</div>
+                <div style="font-size:13px;opacity:0.95;margin-top:4px;">🕒 ${e.startTime} - ${e.endTime} &nbsp;•&nbsp; 📍 ${e.room}</div>
+                ${e.note ? `<div style="font-size:12px;opacity:0.85;margin-top:2px;">${e.note}</div>` : ""}
+              </div>
+            `).join("")}
+          </div>`;
+      } else {
+        examBox.innerHTML = "";
+      }
+
+      const w = getVnWeekday();
+      const list = state.classes.filter((c) => c.weekday === w).sort((a,b) => toMinutes(a.startTime) - toMinutes(b.startTime));
+      document.getElementById("todayCount").textContent = `${list.length} môn`;
+      document.getElementById("todayClasses").innerHTML = list.length ? list.map((c) => {
+        const st = getClassStatus(c);
+        return `
+          <div class="card">
+            <div class="card-row">
+              <div class="time-col"><div class="start">${c.startTime}</div><div class="end">${c.endTime}</div></div>
+              <div class="bar ${st.key}"></div>
+              <div class="info-col">
+                <div class="title-row">
+                  <div class="subject">${c.subject}</div>
+                  <span class="pill ${st.key}">${st.label}</span>
+                </div>
+                <div class="meta">📍 ${c.room} ${c.period ? "• " + c.period : ""}</div>
+                ${c.lecturer ? `<div class="meta">${c.lecturer}</div>` : ""}
+              </div>
+            </div>
+          </div>`;
+      }).join("") : `<div class="empty">☀️ Hôm nay không có tiết học nào!</div>`;
+    }
+
+    function renderTimetable() {
+      document.getElementById("weekdayBar").innerHTML = WEEKDAYS.map((d) =>
+        `<button class="day-chip ${d.id === selectedWeekday ? "active" : ""}" onclick="selectedWeekday=${d.id};renderTimetable()">${d.label}</button>`
+      ).join("");
+
+      const list = state.classes.filter((c) => c.weekday === selectedWeekday).sort((a,b) => toMinutes(a.startTime) - toMinutes(b.startTime));
+      document.getElementById("timetableList").innerHTML = list.length ? list.map((c) => `
+        <div class="card">
+          <div class="title-row">
+            <div class="subject">${c.subject}</div>
+            <span class="pill upcoming">${c.startTime} - ${c.endTime}</span>
+          </div>
+          <div class="meta">📍 ${c.room} ${c.period ? "• " + c.period : ""}</div>
+          ${c.lecturer ? `<div class="meta">${c.lecturer}</div>` : ""}
+        </div>`).join("") : `<div class="empty">Không có lịch học vào ngày này.</div>`;
+    }
+
+    function renderExams() {
+      // Tự động ẩn các môn thi đã qua ngày (daysBetween < 0)
+      const active = state.exams
+        .filter((e) => daysBetween(e.date) >= 0)
+        .sort((a,b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
+
+      document.getElementById("examsList").innerHTML = active.length ? active.map((e) => {
+        const diff = daysBetween(e.date);
+        const badge = diff === 0 ? `<span class="pill today">HÔM NAY</span>` : `<span class="pill soon">Còn ${diff} ngày</span>`;
+        return `
+          <div class="card" style="${diff === 0 ? "border-color:#ef4444;" : ""}">
+            <div class="title-row">
+              <div class="subject" style="${diff === 0 ? "color:#f87171;" : ""}">${e.subject}</div>
+              ${badge}
+            </div>
+            <div class="meta">📅 ${formatDateVN(e.date)} &nbsp;•&nbsp; 🕒 ${e.startTime} - ${e.endTime}</div>
+            <div class="meta">📍 ${e.room} ${e.note ? "• " + e.note : ""}</div>
+          </div>`;
+      }).join("") : `<div class="empty">🎉 Không còn lịch thi sắp tới!</div>`;
+    }
+
+    function renderDeadlines() {
+      const list = [...state.deadlines].sort((a,b) => Number(a.isCompleted) - Number(b.isCompleted) || (a.dueDate || "").localeCompare(b.dueDate || ""));
+      document.getElementById("deadlinesList").innerHTML = list.length ? list.map((d) => `
+        <div class="card dl-item">
+          <button class="dl-check ${d.isCompleted ? "done" : ""}" onclick="toggleDeadline('${d.id}')"></button>
+          <div style="flex:1;">
+            <div class="subject ${d.isCompleted ? "done-text" : ""}">${d.title}</div>
+            <div class="meta">${d.course || "Chung"} • ⏰ ${d.dueDate ? new Date(d.dueDate).toLocaleString("vi-VN") : ""}</div>
+          </div>
+          <button class="icon-btn" style="padding:4px 8px;font-size:12px;" onclick="deleteDeadline('${d.id}')">✕</button>
+        </div>`).join("") : `<div class="empty">Chưa có deadline nào. Thêm ở khung phía trên nhé!</div>`;
+    }
+
+    function addDeadline() {
+      const title = document.getElementById("dlTitle").value.trim();
+      const course = document.getElementById("dlCourse").value.trim();
+      const due = document.getElementById("dlDate").value;
+      const priority = document.getElementById("dlPriority").value;
+      if (!title) return alert("Vui lòng nhập tên Deadline!");
+      const item = { id: "dl-" + Date.now(), title, course, dueDate: due || new Date().toISOString(), priority, isCompleted: false };
+      const local = loadLocalDeadlines();
+      local.push(item);
+      saveLocalDeadlines(local);
+      state.deadlines.push(item);
+      document.getElementById("dlTitle").value = "";
+      document.getElementById("dlCourse").value = "";
+      renderDeadlines();
+    }
+
+    function toggleDeadline(id) {
+      state.deadlines = state.deadlines.map((d) => d.id === id ? { ...d, isCompleted: !d.isCompleted } : d);
+      saveLocalDeadlines(state.deadlines);
+      renderDeadlines();
+    }
+
+    function deleteDeadline(id) {
+      state.deadlines = state.deadlines.filter((d) => d.id !== id);
+      saveLocalDeadlines(state.deadlines);
+      renderDeadlines();
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll("nav.tabbar button").forEach((b) => b.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function toICSDate(d) {
+      return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    }
+
+    function exportICS() {
+      let lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//StudyLock//AT23N02//VI", "X-WR-CALNAME:StudyLock AT23N02"];
+
+      // 1. Active exams with 1-day and 1-hour alarms
+      state.exams.filter((e) => daysBetween(e.date) >= 0).forEach((e) => {
+        const [y,m,d] = e.date.split("-").map(Number);
+        const [sh,sm] = e.startTime.split(":").map(Number);
+        const [eh,em] = e.endTime.split(":").map(Number);
+        const start = new Date(y, m-1, d, sh, sm);
+        const end = new Date(y, m-1, d, eh, em);
+        lines.push(
+          "BEGIN:VEVENT",
+          `SUMMARY:🚨 THI: ${e.subject}`,
+          `LOCATION:${e.room}`,
+          `DESCRIPTION:${e.note || ""}`,
+          `DTSTART:${toICSDate(start)}`,
+          `DTEND:${toICSDate(end)}`,
+          "BEGIN:VALARM", "TRIGGER:-PT60M", "ACTION:DISPLAY", `DESCRIPTION:Sắp thi ${e.subject}`, "END:VALARM",
+          "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", `DESCRIPTION:Ngày mai thi ${e.subject}`, "END:VALARM",
+          "END:VEVENT"
+        );
+      });
+
+      // 2. Weekly classes (next 4 weeks)
+      const now = new Date();
+      for (let offset = 0; offset < 28; offset++) {
+        const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+        const w = getVnWeekday(day);
+        state.classes.filter((c) => c.weekday === w).forEach((c) => {
+          const [sh,sm] = c.startTime.split(":").map(Number);
+          const [eh,em] = c.endTime.split(":").map(Number);
+          const start = new Date(day.getFullYear(), day.getMonth(), day.getDate(), sh, sm);
+          const end = new Date(day.getFullYear(), day.getMonth(), day.getDate(), eh, em);
+          lines.push(
+            "BEGIN:VEVENT",
+            `SUMMARY:📚 ${c.subject}`,
+            `LOCATION:${c.room}`,
+            `DESCRIPTION:${c.lecturer || ""} (${c.period || ""})`,
+            `DTSTART:${toICSDate(start)}`,
+            `DTEND:${toICSDate(end)}`,
+            "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", `DESCRIPTION:Sắp vào học ${c.subject}`, "END:VALARM",
+            "END:VEVENT"
+          );
+        });
+      }
+
+      lines.push("END:VCALENDAR");
+      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "StudyLock-AT23N02.ics";
+      a.click();
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
