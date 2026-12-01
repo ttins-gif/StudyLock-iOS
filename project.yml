@@ -1,0 +1,53 @@
+name: StudyLock
+options:
+  bundleIdPrefix: com.ttinsgif
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.4"
+
+targets:
+  StudyLock:
+    type: application
+    platform: iOS
+    sources:
+      - path: StudyLock
+      - path: Shared
+      - path: data/schedule.json
+        buildPhase: resources
+    info:
+      path: StudyLock/Info.plist
+    entitlements:
+      path: StudyLock/StudyLock.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.ttinsgif.studylock
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ttinsgif.studylock
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Manual
+    dependencies:
+      - target: StudyLockWidgets
+        embed: true
+
+  StudyLockWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: StudyLockWidgets
+      - path: Shared
+    info:
+      path: StudyLockWidgets/Info.plist
+    entitlements:
+      path: StudyLockWidgets/StudyLockWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.ttinsgif.studylock
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ttinsgif.studylock.widgets
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        CODE_SIGN_STYLE: Manual
