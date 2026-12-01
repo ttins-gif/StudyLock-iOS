@@ -602,6 +602,23 @@
         });
       }
 
+      // 3. Daily motivational quote pop-up on Lock Screen (07:00 every morning for 30 days)
+      for (let offset = 0; offset < 30; offset++) {
+        const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+        const q = QUOTES[getDayOfYear(day) % QUOTES.length];
+        const start = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 7, 0);
+        const end = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 7, 5);
+        lines.push(
+          "BEGIN:VEVENT",
+          `SUMMARY:✨ ${q}`,
+          `DESCRIPTION:Động lực ngày mới từ StudyLock`,
+          `DTSTART:${toICSDate(start)}`,
+          `DTEND:${toICSDate(end)}`,
+          "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", `DESCRIPTION:${q}`, "END:VALARM",
+          "END:VEVENT"
+        );
+      }
+
       lines.push("END:VCALENDAR");
       const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
       const a = document.createElement("a");
