@@ -221,9 +221,28 @@
     nav.tabbar button span.ico { font-size: 20px; }
     .empty { text-align: center; color: var(--muted); padding: 36px 16px; font-size: 14px; }
     h2.sec { font-size: 16px; margin: 16px 0 10px; display: flex; justify-content: space-between; align-items: center; }
+    #toast {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #10b981;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 99px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      z-index: 99;
+      transition: transform 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
+  <div id="toast"></div>
   <header>
     <div>
       <h1>StudyLock</h1>
@@ -354,10 +373,21 @@
       localStorage.setItem("studylock_deadlines", JSON.stringify(list));
     }
 
+    let toastTimer;
+    function showToast(msg, isError = false) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.background = isError ? "#ef4444" : "#10b981";
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
     async function loadData(force = false) {
-      const url = "./data/schedule.json" + (force ? "?t=" + Date.now() : "");
+      const url = "./data/schedule.json?t=" + Date.now();
+      if (force) showToast("Đang đồng bộ từ GitHub...");
       try {
-        const res = await fetch(url);
+        const res = await fetch(url, { cache: "no-store" });
         const data = await res.json();
         state.classes = data.classes || [];
         state.exams = data.exams || [];
@@ -367,8 +397,10 @@
         [...remoteDL, ...localDL].forEach((d) => map.set(d.id, d));
         state.deadlines = Array.from(map.values());
         renderAll();
+        if (force) showToast("✓ Đã đồng bộ lịch mới nhất!");
       } catch (e) {
         console.error(e);
+        if (force) showToast("Lỗi mạng, không thể đồng bộ!", true);
       }
     }
 
@@ -620,11 +652,10 @@
       }
 
       lines.push("END:VCALENDAR");
-      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "StudyLock-AT23N02.ics";
-      a.click();
+      const icsText = lines.join("\r\n");
+      const dataUrl = "data:text/calendar;charset=utf-8," + encodeURIComponent(icsText);
+      window.location.href = dataUrl;
+      showToast("✓ Đang mở Lịch iPhone để thêm...");
     }
 
     loadData();
