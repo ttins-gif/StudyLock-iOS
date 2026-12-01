@@ -235,6 +235,14 @@
   <main>
     <!-- TAB 1: HÔM NAY -->
     <section id="tab-today" class="tab-panel active">
+      <div id="dailyQuoteCard" class="card" style="background:linear-gradient(135deg,rgba(16,185,129,0.16),rgba(99,102,241,0.16));border-color:rgba(16,185,129,0.32);">
+        <div class="title-row" style="margin-bottom:6px;">
+          <span style="font-size:11px;font-weight:800;color:#34d399;letter-spacing:0.4px;">✨ ĐỘNG LỰC HÔM NAY</span>
+          <button class="icon-btn" style="padding:3px 8px;font-size:11px;" onclick="nextQuote()">Đổi câu</button>
+        </div>
+        <div id="dailyQuoteText" style="font-size:14.5px;font-weight:600;line-height:1.5;color:#f1f5f9;"></div>
+      </div>
+
       <div id="todayExamContainer"></div>
 
       <div class="cta-box">
@@ -364,11 +372,50 @@
       }
     }
 
+    const QUOTES = [
+      "Mỗi ngày tiến bộ 1%, sau một học kỳ bạn sẽ vượt xa chính mình của hôm nay.",
+      "Kỷ luật tạo nên tự do — hoàn thành bài học hôm nay để tối nay ngủ thật ngon.",
+      "Khó khăn không làm bạn yếu đi, nó chỉ đang nâng cấp phiên bản tốt hơn của bạn.",
+      "Đừng đợi có cảm hứng mới học, hãy bắt đầu 5 phút và cảm hứng sẽ tự đến.",
+      "Một kỳ thi tốt được tạo nên từ những buổi ôn tập nhỏ bé nhưng đều đặn.",
+      "Mục tiêu lớn bắt đầu từ việc không bỏ lỡ tiết học ngày hôm nay.",
+      "Người kiên trì đi chậm vẫn sẽ về đích trước người thông minh nhưng bỏ cuộc.",
+      "Hôm nay cố gắng thêm một chút, ngày mai nhìn bảng điểm sẽ mỉm cười.",
+      "Đừng so sánh mình với người khác — hãy so sánh mình với ngày hôm qua.",
+      "Mọi chuyên gia đều từng là người mới bắt đầu. Cứ làm từng bước một!",
+      "Áp lực deadline hôm nay chính là bản lĩnh của bạn trong tương lai.",
+      "Tập trung làm xong việc quan trọng nhất trước, mọi thứ còn lại sẽ nhẹ tênh.",
+      "Bạn không cần hoàn hảo ngay lập tức, chỉ cần không dừng lại.",
+      "Giữ vững nhịp độ — những ngày mệt mỏi nhất lại là ngày tạo ra khác biệt lớn nhất.",
+      "Kiến thức hôm nay bạn tích lũy không bao giờ phản bội bạn.",
+      "Học chủ động, thi bình tĩnh, kết quả sẽ tự chứng minh.",
+      "Một ngày mới là một cơ hội mới để làm tốt hơn hôm qua.",
+      "Đừng để nỗi sợ điểm số cản bước — hãy biến nó thành kế hoạch ôn tập rõ ràng.",
+      "Thành công là tổng hợp của những nỗ lực nhỏ lặp đi lặp lại mỗi ngày.",
+      "Tin vào quá trình của bản thân. Bạn làm được!"
+    ];
+
+    function getDayOfYear(d = new Date()) {
+      const start = new Date(d.getFullYear(), 0, 0);
+      return Math.floor((d - start) / 86400000);
+    }
+
+    let quoteIndex = getDayOfYear() % QUOTES.length;
+    function renderQuote() {
+      const el = document.getElementById("dailyQuoteText");
+      if (el) el.textContent = `“${QUOTES[quoteIndex]}”`;
+    }
+    function nextQuote() {
+      quoteIndex = (quoteIndex + 1) % QUOTES.length;
+      renderQuote();
+    }
+
     function renderAll() {
       const now = new Date();
       document.getElementById("todayLabel").textContent =
         now.toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" }) + " • AT23N02";
 
+      renderQuote();
       renderToday();
       renderTimetable();
       renderExams();
