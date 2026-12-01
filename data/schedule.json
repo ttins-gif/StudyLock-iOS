@@ -1,107 +1,128 @@
 {
-  "updatedAt": "2026-12-01T18:00:00+07:00",
+  "updatedAt": "2026-12-01T18:27:00+07:00",
   "classes": [
     {
-      "id": "cls-1",
-      "subject": "Lập trình Di động (iOS)",
-      "room": "P.402 - Nhà A",
-      "lecturer": "TS. Nguyễn Văn A",
+      "id": "at23n02-hk1-t2-t1",
+      "subject": "Kiến trúc máy tính và hợp ngữ (T1)",
+      "room": "P.302",
+      "lecturer": "ThS Nguyễn Minh Đế",
       "weekday": 2,
-      "startTime": "07:30",
-      "endTime": "09:30",
-      "period": "Tiết 1-3"
+      "startTime": "12:30",
+      "endTime": "16:40",
+      "period": "Tiết 7-11"
     },
     {
-      "id": "cls-2",
-      "subject": "Cơ sở dữ liệu nâng cao",
-      "room": "P.205 - Nhà B",
-      "lecturer": "ThS. Trần Thị B",
-      "weekday": 2,
-      "startTime": "13:00",
-      "endTime": "15:00",
-      "period": "Tiết 7-9"
-    },
-    {
-      "id": "cls-3",
-      "subject": "Mạng máy tính",
-      "room": "Lab 3 - Nhà C",
-      "lecturer": "TS. Lê Văn C",
+      "id": "at23n02-hk1-t3-b19",
+      "subject": "Giáo dục thể chất 1 (B19)",
+      "room": "Sảnh",
+      "lecturer": "TS Phạm Thanh Vũ, VS Trần Văn Khang",
       "weekday": 3,
-      "startTime": "07:30",
-      "endTime": "10:00",
-      "period": "Tiết 1-3"
+      "startTime": "07:00",
+      "endTime": "11:10",
+      "period": "Tiết 1-5"
     },
     {
-      "id": "cls-4",
-      "subject": "Trí tuệ nhân tạo",
-      "room": "P.301 - Nhà A",
-      "lecturer": "PGS. Phạm Thị D",
+      "id": "at23n02-hk1-t4-t1",
+      "subject": "Kiến trúc máy tính và hợp ngữ (T1)",
+      "room": "P.302",
+      "lecturer": "ThS Nguyễn Minh Đế",
       "weekday": 4,
-      "startTime": "09:30",
-      "endTime": "11:30",
-      "period": "Tiết 4-6"
+      "startTime": "12:30",
+      "endTime": "16:40",
+      "period": "Tiết 7-11"
     },
     {
-      "id": "cls-5",
-      "subject": "An toàn thông tin",
-      "room": "P.108 - Nhà B",
-      "lecturer": "ThS. Hoàng Văn E",
-      "weekday": 5,
-      "startTime": "13:30",
-      "endTime": "15:30",
-      "period": "Tiết 7-9"
-    },
-    {
-      "id": "cls-6",
-      "subject": "Công nghệ phần mềm",
-      "room": "P.501 - Nhà A",
-      "lecturer": "TS. Đỗ Văn F",
+      "id": "at23n02-hk1-t6-b6",
+      "subject": "Kỹ năng mềm (B6)",
+      "room": "P.302",
+      "lecturer": "ThS Nguyễn Văn Dũng, ThS Bùi Quang Tuyến",
       "weekday": 6,
-      "startTime": "07:30",
-      "endTime": "09:30",
-      "period": "Tiết 1-3"
+      "startTime": "07:00",
+      "endTime": "11:10",
+      "period": "Tiết 1-5"
+    },
+    {
+      "id": "at23n02-hk1-t7-b10",
+      "subject": "Tiếng Anh 1 (B10)",
+      "room": "P.305",
+      "lecturer": "TS Nguyễn Ngọc Thành",
+      "weekday": 7,
+      "startTime": "07:00",
+      "endTime": "11:10",
+      "period": "Tiết 1-5"
     }
   ],
   "exams": [
     {
-      "id": "exam-1",
-      "subject": "Thi cuối kỳ: Lập trình Di động",
-      "date": "2026-12-01",
-      "startTime": "14:00",
-      "endTime": "15:30",
-      "room": "Hội trường A2",
-      "seat": "SBD 042",
-      "note": "Thi tự luận + thực hành, không dùng tài liệu"
-    },
-    {
-      "id": "exam-2",
-      "subject": "Thi cuối kỳ: Mạng máy tính",
-      "date": "2026-12-05",
+      "id": "at23n02-exam-b1",
+      "subject": "Triết học Mac-Lenin (B1)",
+      "date": "2026-11-02",
       "startTime": "08:00",
       "endTime": "09:30",
-      "room": "P.304 - Nhà B",
-      "seat": "SBD 018",
-      "note": "Mang theo thẻ sinh viên"
-    }
-  ],
-  "deadlines": [
-    {
-      "id": "dl-1",
-      "title": "Nộp báo cáo đồ án iOS",
-      "course": "Lập trình Di động",
-      "dueDate": "2026-12-03T23:59:00+07:00",
-      "priority": "high",
-      "isCompleted": false,
-      "notes": "Nộp file PDF + link GitHub lên LMS"
+      "room": "P303",
+      "seat": "",
+      "note": "Trắc nghiệm máy tính"
     },
     {
-      "id": "dl-2",
-      "title": "Bài tập lớn SQL Optimization",
-      "course": "Cơ sở dữ liệu nâng cao",
-      "dueDate": "2026-12-06T18:00:00+07:00",
-      "priority": "medium",
-      "isCompleted": false,
-      "notes": "Nhóm 3 người"
+      "id": "at23n02-exam-b17",
+      "subject": "Nhập môn công nghệ thông tin (B17)",
+      "date": "2026-11-12",
+      "startTime": "08:00",
+      "endTime": "09:30",
+      "room": "P302",
+      "seat": "",
+      "note": "Tự luận"
+    },
+    {
+      "id": "at23n02-exam-b14",
+      "subject": "Giải tích (B14)",
+      "date": "2026-12-03",
+      "startTime": "14:00",
+      "endTime": "15:30",
+      "room": "P302",
+      "seat": "",
+      "note": "Tự luận"
+    },
+    {
+      "id": "at23n02-exam-b19",
+      "subject": "Giáo dục thể chất 1 (B19)",
+      "date": "2026-12-15",
+      "startTime": "08:00",
+      "endTime": "09:30",
+      "room": "Sân tập",
+      "seat": "",
+      "note": "Thực hành"
+    },
+    {
+      "id": "at23n02-exam-b6",
+      "subject": "Kỹ năng mềm (B6)",
+      "date": "2026-12-15",
+      "startTime": "14:00",
+      "endTime": "15:30",
+      "room": "P302",
+      "seat": "",
+      "note": "Trắc nghiệm máy tính"
+    },
+    {
+      "id": "at23n02-exam-t1",
+      "subject": "Kiến trúc máy tính và hợp ngữ (T1)",
+      "date": "2026-12-22",
+      "startTime": "14:00",
+      "endTime": "15:30",
+      "room": "P302",
+      "seat": "",
+      "note": "Tự luận"
+    },
+    {
+      "id": "at23n02-exam-b10",
+      "subject": "Tiếng Anh 1 (B10)",
+      "date": "2026-12-23",
+      "startTime": "14:00",
+      "endTime": "15:30",
+      "room": "P305",
+      "seat": "",
+      "note": "Trắc nghiệm máy tính"
     }
-  ]
+  ],
+  "deadlines": []
 }
