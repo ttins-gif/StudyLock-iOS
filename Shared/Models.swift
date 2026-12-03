@@ -13,14 +13,19 @@ struct ClassSession: Identifiable, Codable, Hashable {
     /// Format "HH:mm"
     var endTime: String
     var period: String = ""
-    /// Optional last active date ("yyyy-MM-dd"); after this date the class is hidden
+    /// Optional active date range ("yyyy-MM-dd")
+    var startDate: String? = nil
     var endDate: String? = nil
 
     func isActive(on date: Date = Date()) -> Bool {
-        guard let endDate, let parsed = ExamItem.dateFormatter.date(from: endDate) else { return true }
         let startOfRef = Calendar.current.startOfDay(for: date)
-        let startOfEnd = Calendar.current.startOfDay(for: parsed)
-        return startOfRef <= startOfEnd
+        if let startDate, let parsedStart = ExamItem.dateFormatter.date(from: startDate) {
+            if startOfRef < Calendar.current.startOfDay(for: parsedStart) { return false }
+        }
+        if let endDate, let parsedEnd = ExamItem.dateFormatter.date(from: endDate) {
+            if startOfRef > Calendar.current.startOfDay(for: parsedEnd) { return false }
+        }
+        return true
     }
 
     /// Converts iOS Calendar weekday (1 = Sunday, 2 = Monday ... 7 = Saturday)
