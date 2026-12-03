@@ -34,7 +34,7 @@ struct StudyLockProvider: TimelineProvider {
 
         let weekday = ClassSession.vietnameseWeekday(for: date)
         let classesToday = payload.classes
-            .filter { $0.weekday == weekday }
+            .filter { $0.weekday == weekday && $0.isActive(on: date) }
             .sorted { $0.startMinutes < $1.startMinutes }
 
         let examsToday = payload.exams
