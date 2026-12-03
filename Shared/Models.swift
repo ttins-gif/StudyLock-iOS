@@ -13,6 +13,15 @@ struct ClassSession: Identifiable, Codable, Hashable {
     /// Format "HH:mm"
     var endTime: String
     var period: String = ""
+    /// Optional last active date ("yyyy-MM-dd"); after this date the class is hidden
+    var endDate: String? = nil
+
+    func isActive(on date: Date = Date()) -> Bool {
+        guard let endDate, let parsed = ExamItem.dateFormatter.date(from: endDate) else { return true }
+        let startOfRef = Calendar.current.startOfDay(for: date)
+        let startOfEnd = Calendar.current.startOfDay(for: parsed)
+        return startOfRef <= startOfEnd
+    }
 
     /// Converts iOS Calendar weekday (1 = Sunday, 2 = Monday ... 7 = Saturday)
     /// to Vietnamese weekday (2 = Thứ 2 ... 7 = Thứ 7, 8 = Chủ Nhật)
