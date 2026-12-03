@@ -455,8 +455,9 @@
     }
 
     function isClassActiveOn(cls, isoDate) {
-      if (!cls.endDate) return true;
-      return isoDate <= cls.endDate;
+      if (cls.startDate && isoDate < cls.startDate) return false;
+      if (cls.endDate && isoDate > cls.endDate) return false;
+      return true;
     }
 
     function renderToday() {
