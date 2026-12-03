@@ -43,11 +43,11 @@ final class ScheduleStore: ObservableObject {
 
     // MARK: - Computed Filters
 
-    /// Today's classes sorted by start time
+    /// Today's classes sorted by start time (respecting endDate)
     func todayClasses(reference: Date = Date()) -> [ClassSession] {
         let weekday = ClassSession.vietnameseWeekday(for: reference)
         return classes
-            .filter { $0.weekday == weekday }
+            .filter { $0.weekday == weekday && $0.isActive(on: reference) }
             .sorted { $0.startMinutes < $1.startMinutes }
     }
 
