@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T18:27:00+07:00",
+  "updatedAt": "2026-12-03T18:04:00+07:00",
   "classes": [
     {
       "id": "at23n02-hk1-t2-t1",
@@ -9,7 +9,8 @@
       "weekday": 2,
       "startTime": "12:30",
       "endTime": "16:40",
-      "period": "Tiết 7-11"
+      "period": "Tiết 7-11",
+      "endDate": "2026-12-14"
     },
     {
       "id": "at23n02-hk1-t3-b19",
@@ -19,7 +20,8 @@
       "weekday": 3,
       "startTime": "07:00",
       "endTime": "11:10",
-      "period": "Tiết 1-5"
+      "period": "Tiết 1-5",
+      "endDate": "2026-12-15"
     },
     {
       "id": "at23n02-hk1-t4-t1",
@@ -29,7 +31,8 @@
       "weekday": 4,
       "startTime": "12:30",
       "endTime": "16:40",
-      "period": "Tiết 7-11"
+      "period": "Tiết 7-11",
+      "endDate": "2026-12-16"
     },
     {
       "id": "at23n02-hk1-t6-b6",
@@ -39,7 +42,8 @@
       "weekday": 6,
       "startTime": "07:00",
       "endTime": "11:10",
-      "period": "Tiết 1-5"
+      "period": "Tiết 1-5",
+      "endDate": "2026-12-11"
     },
     {
       "id": "at23n02-hk1-t7-b10",
@@ -49,7 +53,8 @@
       "weekday": 7,
       "startTime": "07:00",
       "endTime": "11:10",
-      "period": "Tiết 1-5"
+      "period": "Tiết 1-5",
+      "endDate": "2026-12-19"
     }
   ],
   "exams": [
